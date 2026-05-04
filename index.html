@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Token Site</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background: #1e293b;
+      padding: 30px;
+      border-radius: 12px;
+      text-align: center;
+      width: 300px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      border-radius: 6px;
+      border: none;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 10px;
+      width: 100%;
+      border: none;
+      border-radius: 6px;
+      background: #22c55e;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #16a34a;
+    }
+
+    .result {
+      margin-top: 15px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>🔑 Validador de Token</h2>
+  
+  <input type="text" id="tokenInput" placeholder="Digite seu token">
+  <button onclick="validarToken()">Validar</button>
+
+  <div class="result" id="resultado"></div>
+</div>
+
+<script>
+  function validarToken() {
+    const token = document.getElementById("tokenInput").value;
+    const resultado = document.getElementById("resultado");
+
+    // Token de exemplo (você pode mudar)
+    const tokenCorreto = "ABC123";
+
+    if (token === tokenCorreto) {
+      resultado.style.color = "lightgreen";
+      resultado.innerText = "✅ Token válido!";
+    } else {
+      resultado.style.color = "red";
+      resultado.innerText = "❌ Token inválido!";
+    }
+  }
+</script>
+
+</body>
+</html>
